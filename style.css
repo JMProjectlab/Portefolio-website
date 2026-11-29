@@ -246,7 +246,7 @@ nav a:hover { opacity: 1; }
 
 /* Filet posé sur l'icône (outline, et non border, pour ne pas rogner l'image) :
    sans lui, une icône dont le fond approche celui de la carte perd ses bords —
-   le fond encre en thème sombre, le fond crème de Vélo Brière en thème clair. */
+   le fond encre en thème sombre, le fond crème de Mar'O Velo en thème clair. */
 .app-icon-img {
   width: 88px;
   height: 88px;
@@ -284,6 +284,9 @@ nav a:hover { opacity: 1; }
    au-dessus de deux liens. `.app-card p` (0,1,1) l'emporterait sur une
    simple classe, d'où la qualification par l'élément. */
 .app-card p.app-status--live { color: var(--ink); font-weight: 500; }
+/* Seconde moitié d'un statut à deux états (site en ligne, app en cours) :
+   le span hérite de l'encre pleine du statut, il faut la lui reprendre. */
+.app-card p .app-status-note { color: var(--ink-2); font-weight: 400; }
 .app-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .app-card--placeholder { justify-content: center; }
 

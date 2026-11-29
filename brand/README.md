@@ -5,7 +5,7 @@ se voit pas à l'écran : d'où viennent les fichiers.
 
 ## Les SVG sont la source
 
-Les douze SVG sont écrits à la main. Depuis l'indice C de la charte, le
+Les SVG du kit sont écrits à la main. Depuis l'indice C de la charte, le
 monogramme `JM` et le mot `PROJECTLAB` sont du **texte**, pas des tracés :
 aucune police n'est embarquée, tout suit la pile système.
 
@@ -37,6 +37,7 @@ savent pas afficher une icône SVG.
 | `favicon-16.png` | `logo-mark-small-ink.svg` | transparent |
 | `favicon-32.png` | `logo-mark-small-ink.svg` | transparent |
 | `apple-touch-icon.png` | `logo-icon-tile.svg`, **coins non arrondis** | bleu plein |
+| `og-image.png` | `og-image.svg`, 1200 × 630 | blanc plein |
 
 L'arrondi de l'icône Apple est retiré volontairement : iOS applique son propre
 masque, et un arrondi déjà cuit dans l'image laisserait apparaître des coins
@@ -49,6 +50,31 @@ Méthode : rasteriser le SVG à la taille cible dans un navigateur — le même
 chemin que celui qu'emprunte le navigateur pour fabriquer une favicon — puis
 enregistrer le résultat. Pas d'agrandissement ni de réduction après coup : on
 rastérise directement à 16, 32 et 180.
+
+## L'image de partage
+
+`og-image.svg` est la seule pièce du kit qui ne soit pas un logo : c'est la
+vignette que Facebook, LinkedIn, WhatsApp ou iMessage affichent quand
+quelqu'un colle l'adresse du site. Format imposé par les réseaux : **1200 ×
+630**, en PNG — aucun d'eux n'accepte un SVG.
+
+Le sceau y garde sa zone de respiration : rien n'entre à moins d'une hauteur
+de « J » autour de lui.
+
+Pour régénérer le PNG après une retouche du SVG, sur macOS :
+
+```bash
+# qlmanage rend toujours dans un carré : on étire la zone de dessin en carré
+# le temps du rendu, puis on reprend la bande de 630 au milieu. Ce qui
+# dépasse est transparent, et le recadrage l'enlève.
+sed 's|viewBox="0 0 1200 630" width="1200" height="630"|viewBox="0 -285 1200 1200" width="1200" height="1200"|' \
+  brand/og-image.svg > /tmp/og-square.svg
+qlmanage -t -s 1200 -o /tmp /tmp/og-square.svg
+sips -c 630 1200 /tmp/og-square.svg.png --out brand/og-image.png
+```
+
+Contrairement aux favicons, celui-ci a été rasterisé **sur un Mac** : le texte
+y est en SF Pro, pas dans le repli décrit ci-dessous.
 
 ## La police du rendu
 

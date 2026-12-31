@@ -339,7 +339,36 @@ input, textarea {
 input::placeholder, textarea::placeholder { color: var(--ink-2); opacity: 0.7; }
 input:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent); }
 
-.form-note { text-align: center; color: var(--blue); font-size: 15px; min-height: 1.3em; margin: 0; }
+.form-direct { margin: 10px 0 0; font-size: 15px; color: var(--ink-2); }
+.form-direct a { color: var(--blue); }
+.form-direct a:hover { text-decoration: underline; }
+
+/* Le bleu reste réservé à ce qui se clique : un état se distingue par l'encre. */
+.form-note { text-align: center; color: var(--ink-2); font-size: 15px; margin: 0; }
+.form-note:empty { display: none; }
+
+.form-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+}
+.form-fallback[hidden] { display: none; }
+.form-fallback-lead { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink); }
+.form-fallback-lead a { color: var(--blue); }
+.form-fallback-lead a:hover { text-decoration: underline; }
+.form-fallback-text {
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--surface);
+  white-space: pre-wrap;
+}
+.form-copy-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.form-copy-note:empty { display: none; }
+
 .form-legal { margin: 0; text-align: center; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 .form-legal a { color: var(--blue); }
 .form-legal a:hover { text-decoration: underline; }

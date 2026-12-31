@@ -155,6 +155,10 @@
       <div class="section-head">
         <h2>Proposez votre application</h2>
         <p>Décrivez votre projet, je vous recontacte pour en discuter. Aucune inscription nécessaire.</p>
+        <p class="form-direct">
+          Vous pouvez aussi écrire directement à
+          <a href="mailto:jimmy.mieuzet@gmail.com">jimmy.mieuzet@gmail.com</a>.
+        </p>
       </div>
 
       <form id="request-form" class="request-form">
@@ -180,9 +184,25 @@
 
         <button type="submit" class="btn btn-full">Envoyer ma demande</button>
         <p id="form-note" class="form-note"></p>
+
+        <div id="form-fallback" class="form-fallback" hidden>
+          <p class="form-fallback-lead">
+            Votre logiciel de messagerie devrait s'ouvrir avec le message pré-rempli.
+            <strong>S'il ne s'est rien passé</strong>, aucune messagerie n'est configurée sur cet
+            appareil&nbsp;: votre demande n'est pas partie. Copiez le message ci-dessous et
+            envoyez-le depuis votre webmail, à
+            <a href="mailto:jimmy.mieuzet@gmail.com">jimmy.mieuzet@gmail.com</a>.
+          </p>
+          <label for="form-fallback-text">Votre message, prêt à copier</label>
+          <textarea id="form-fallback-text" class="form-fallback-text" rows="10" readonly></textarea>
+          <button type="button" id="form-copy" class="btn btn-full">Copier le message</button>
+          <p id="form-copy-note" class="form-copy-note" role="status"></p>
+        </div>
+
         <p class="form-legal">
           Ce formulaire ouvre votre logiciel de messagerie : rien n'est enregistré sur ce
-          site. Vos coordonnées servent uniquement à vous répondre au sujet de votre projet.
+          site, et rien n'est envoyé à un autre service. Vos coordonnées servent uniquement à
+          vous répondre au sujet de votre projet.
           <a href="confidentialite.html">En savoir plus</a>
         </p>
       </form>
